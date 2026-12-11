@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mishka beauty lab — Салон красоты и школа на Цвиллинга, 8 | Екатеринбург</title>
+  <meta name="description" content="Mishka beauty lab в Екатеринбурге (ул. Цвиллинга, 8). Рейтинг 4.9 на 2ГИС (232 отзыва). 287 услуг, 3 грейда мастеров, бесплатный первый сеанс лазера, K18, Davines, STYX и курс «Макияж для себя»." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3EFE9;
+      --card: #FFFFFF;
+      --ink: #1C1714;
+      --muted: #665B54;
+      --line: #E2DAD1;
+      --orange: #C75628;
+      --orange-dk: #A5431B;
+      --orange-lt: #FBECE5;
+      --green: #255C45;
+      --green-lt: #E6F2EC;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Golos Text', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 0 20px; }
+
+    /* Promo Ribbon */
+    .ribbon {
+      background: var(--ink); color: #F7EFE7; font-size: 12.5px; padding: 9px 16px; text-align: center;
+    }
+    .ribbon strong { color: #F5A882; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(243,239,233,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .h-in { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: baseline; gap: 8px; }
+    .brand strong { font-family: 'Playfair Display', serif; font-size: 26px; letter-spacing: 0.04em; }
+    .brand span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--orange); font-weight: 600; }
+    .nav { display: none; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    @media (min-width: 860px) { .nav { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      background: var(--orange); color: #fff; border: 1px solid var(--orange); transition: 0.15s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--orange-dk); border-color: var(--orange-dk); }
+    .btn-dark { background: var(--ink); border-color: var(--ink); }
+    .btn-dark:hover { background: #332B26; }
+    .btn-out { background: var(--card); color: var(--ink); border-color: var(--line); }
+    .btn-out:hover { border-color: var(--ink); }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+
+    /* Hero + 3 Action Offer Strip */
+    .hero { padding: 48px 0 40px; }
+    .hero-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px;
+    }
+    .hero-top h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(36px, 5.2vw, 62px);
+      line-height: 1.04; font-weight: 500; margin: 12px 0 0; max-width: 720px;
+    }
+    .hero-top h1 em { color: var(--orange); font-style: italic; }
+    .hero-right-info { max-width: 380px; }
+    .hero-right-info p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+
+    .offers-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .offers-grid { grid-template-columns: repeat(3, 1fr); } }
+    .offer {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .offer.free { background: var(--green-lt); border-color: #C4DFD1; }
+    .offer-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--orange); display: inline-block; margin-bottom: 6px;
+    }
+    .offer.free .offer-tag { color: var(--green); }
+    .offer h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+    .offer p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .offer-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(28,23,20,0.08); }
+
+    /* Power-User Service Explorer (287 services + Grade Filter) */
+    .explorer-sec { padding: 28px 0 68px; }
+    .explorer-shell {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+    }
+    .exp-toolbar {
+      padding: 20px 24px; border-bottom: 1px solid var(--line); background: #FAF8F5;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    }
+    .exp-search { position: relative; flex: 1 1 280px; max-width: 440px; }
+    .exp-search input {
+      width: 100%; padding: 11px 36px 11px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: #fff; font-family: inherit; font-size: 14px; outline: none;
+    }
+    .exp-search input:focus { border-color: var(--orange); }
+    .exp-search button {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: none; font-size: 18px; color: var(--muted); display: none;
+    }
+    .exp-search button.show { display: block; }
+
+    .grade-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .grade-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .g-pill {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff;
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+    }
+    .g-pill.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+    .exp-body { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 940px) { .exp-body { grid-template-columns: 270px 1fr; } }
+
+    .exp-cats {
+      border-bottom: 1px solid var(--line); display: flex; overflow-x: auto; gap: 6px; padding: 12px;
+      background: #FCFBF9;
+    }
+    @media (min-width: 940px) {
+      .exp-cats {
+        border-bottom: none; border-right: 1px solid var(--line); flex-direction: column;
+        overflow-y: auto; max-height: 760px; padding: 14px; gap: 4px;
+      }
+    }
+    .ec-btn {
+      flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: transparent;
+      font-size: 13.5px; font-weight: 500; color: var(--muted); text-align: left;
+    }
+    .ec-btn:hover { background: var(--bg); color: var(--ink); }
+    .ec-btn.active { background: var(--ink); color: #fff; }
+    .ec-btn span.c { font-size: 11.5px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+    .exp-list-wrap { padding: 0; }
+    .exp-meta {
+      padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; background: #fff;
+    }
+    .exp-rows { max-height: 710px; overflow-y: auto; }
+    .e-row {
+      padding: 16px 24px; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+    }
+    @media (min-width: 680px) { .e-row { grid-template-columns: 1fr auto; gap: 20px; align-items: start; } }
+    .e-row:hover { background: #FAF8F5; }
+    .e-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .e-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--orange-lt); color: var(--orange); }
+    .e-tag.grade { background: var(--bg); color: var(--ink); }
+    .e-title { margin: 0; font-size: 15px; font-weight: 600; }
+    .e-desc { margin: 5px 0 0; font-size: 13px; color: var(--muted); max-width: 640px; }
+    .e-desc.cl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .e-more { border: none; background: none; padding: 0; margin-top: 4px; color: var(--orange); font-size: 12px; font-weight: 600; }
+    .e-right { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    @media (min-width: 680px) { .e-right { justify-content: flex-end; min-width: 215px; } }
+    .e-price { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* Course & Contacts Split */
+    .course-sec { padding-bottom: 64px; }
+    .course-box {
+      background: var(--ink); color: #F7EFE7; border-radius: 24px; padding: 36px;
+      display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center;
+    }
+    @media (min-width: 860px) { .course-box { grid-template-columns: 1.25fr 0.75fr; } }
+    .course-box ul { margin: 16px 0 0; padding-left: 18px; color: rgba(247,239,231,0.78); display: flex; flex-direction: column; gap: 6px; }
+    .course-side { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; }
+
+    .contacts-bar {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 30px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 32px;
+    }
+    footer { padding: 0 0 84px; text-align: center; font-size: 12.5px; color: var(--muted); }
+    @media (min-width: 768px) { footer { padding-bottom: 32px; } }
+    .mob-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(243,239,233,0.96); border-top: 1px solid var(--line); padding: 10px 16px;
+      display: flex; gap: 10px;
+    }
+    .mob-bar .btn { flex: 1; }
+    @media (min-width: 768px) { .mob-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="ribbon">
+    <strong>Первый сеанс лазера — БЕСПЛАТНО</strong> (бикини / подмышки / лицо) · Знакомство с косметологом <strong>−15%</strong> · ул. Цвиллинга, 8
+  </div>
+
+  <header>
+    <div class="wrap h-in">
+      <a href="#top" class="brand"><strong>Mishka</strong><span>beauty lab</span></a>
+      <nav class="nav">
+        <a href="#offers">Акции</a>
+        <a href="#explorer">Прайс (287)</a>
+        <a href="#course">Обучение</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn btn-sm">Записаться в TG</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <a href="https://2gis.com/firm/70000001026061617" target="_blank" rel="noopener" style="font-size:13px; font-weight:600; color:var(--orange);">
+            ★ 4.9 на 2ГИС · 232 отзыва · ул. Цвиллинга, 8
+          </a>
+          <h1>Лаборатория красоты <em>Mishka</em></h1>
+        </div>
+        <div class="hero-right-info">
+          <p>16 направлений и 287 услуг в одном пространстве: от K18 и Davines до женской и мужской лазерной эпиляции, STYX-обёртываний и педикюра Golden Trace.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn">Записаться в Telegram</a>
+            <a href="tel:+79623174444" class="btn btn-out">+7 (962) 317-44-44</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="offers-grid" id="offers">
+        <div class="offer free">
+          <div>
+            <span class="offer-tag">Бесплатный старт</span>
+            <h3>Первый сеанс лазерной эпиляции — 0 ₽</h3>
+            <p>Зона на выбор: классическое бикини, подмышки или лицо. Работаем с женским и мужским прайсом.</p>
+          </div>
+          <div class="offer-foot">
+            <strong style="color:var(--green); font-size:17px;">Бесплатно</strong>
+            <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Забрать сеанс</a>
+          </div>
+        </div>
+
+        <div class="offer">
+          <div>
+            <span class="offer-tag">Выгодные комбо</span>
+            <h3>Брови + ламинирование ресниц</h3>
+            <p>Оформление бровей + ламинирование ресниц за 4 000 ₽ вместо 4 500 ₽. С долговременной укладкой — 4 800 ₽ вместо 5 400 ₽.</p>
+          </div>
+          <div class="offer-foot">
+            <strong style="font-size:17px;">4 000 – 5 400 ₽</strong>
+            <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn btn-out btn-sm">Записаться</a>
+          </div>
+        </div>
+
+        <div class="offer">
+          <div>
+            <span class="offer-tag">Косметология · −15%</span>
+            <h3>Знакомство с косметологом</h3>
+            <p>Скидка 15% на первое посещение и процедуры ухода за лицом Holy Land, чистки, пилинги и увлажняющие программы.</p>
+          </div>
+          <div class="offer-foot">
+            <strong style="font-size:17px;">1 785 – 3 060 ₽</strong>
+            <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn btn-out btn-sm">Уточнить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explorer-sec" id="explorer">
+      <div class="explorer-shell">
+        <div class="exp-toolbar">
+          <div class="exp-search">
+            <input type="search" id="q" placeholder="Поиск по 287 услугам: K18, лазер, STYX, Golden Trace..." autocomplete="off" />
+            <button type="button" id="qClr">×</button>
+          </div>
+          <div class="grade-pills" id="gradeBar">
+            <span class="grade-lbl">Грейд:</span>
+            <button type="button" class="g-pill active" data-g="all">Все</button>
+            <button type="button" class="g-pill" data-g="base">Мастер</button>
+            <button type="button" class="g-pill" data-g="top">Топ-мастер</button>
+            <button type="button" class="g-pill" data-g="teacher">Преподаватель</button>
+          </div>
+        </div>
+
+        <div class="exp-body">
+          <aside class="exp-cats" id="catNav"></aside>
+          <div class="exp-list-wrap">
+            <div class="exp-meta">
+              <strong id="metaTitle" style="color:var(--ink);"></strong>
+              <span id="metaCount"></span>
+            </div>
+            <div class="exp-rows" id="rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="course-sec" id="course">
+      <div class="course-box">
+        <div>
+          <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.14em; color:#F5A882; font-weight:700;">Индивидуальное обучение</div>
+          <h2 class="serif" style="font-size: clamp(28px, 4vw, 42px); margin: 8px 0 10px; font-weight: 500; color:#fff;">Мастер-класс «Макияж для себя»</h2>
+          <p style="margin:0; color:rgba(247,239,231,0.78);">Однодневное индивидуальное занятие наедине с преподавателем — научим дневному макияжу и трансформации в вечерний образ.</p>
+          <ul>
+            <li>Разбор вашей личной косметички и подбор косметики по типу кожи</li>
+            <li>Все расходники, косметика и кисти предоставляются на время урока</li>
+            <li>Личный чат с преподавателем после окончания обучения</li>
+          </ul>
+        </div>
+        <div class="course-side">
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(247,239,231,0.6);">Стоимость курса</div>
+          <div class="serif" style="font-size:38px; color:#F5A882; line-height:1.1; margin:6px 0 18px;">5 900 ₽</div>
+          <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn" style="width:100%;">Записаться на обучение</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-bar" id="contacts">
+      <div>
+        <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.12em; color:var(--orange); font-weight:700; margin-bottom:4px;">Контакты студии</div>
+        <div style="font-size:20px; font-weight:700;">г. Екатеринбург, улица Цвиллинга, 8</div>
+        <div style="color:var(--muted); margin-top:4px;">Тел: <a href="tel:+79623174444" style="color:var(--ink); font-weight:600;">+7 (962) 317-44-44</a> · Рейтинг 4.9 на 2ГИС (232 отзыва)</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn">Telegram @mishkabeautylab</a>
+        <a href="https://2gis.com/firm/70000001026061617" target="_blank" rel="noopener" class="btn btn-out">Маршрут в 2ГИС</a>
+      </div>
+    </section>
+
+    <footer>© Mishka beauty lab · Екатеринбург, ул. Цвиллинга, 8 · 287 услуг в каталоге</footer>
+  </main>
+
+  <div class="mob-bar">
+    <a href="tel:+79623174444" class="btn btn-out btn-sm">Позвонить</a>
+    <a href="https://t.me/mishkabeautylab" target="_blank" rel="noopener" class="btn btn-sm">Записаться в TG</a>
+  </div>
+
+  <script>
+    const CATALOG = [{"name": "Обучение", "items": [{"title": "Макияж для себя (индивидуальный однодневный мастер-класс) [курс]", "desc": "Мы научим вас повседневному легкому макияжу, который подчеркивает естественную красоту, а также вы сможете трансформировать его в вечерний образ Обучение включает в себя: •Разбор косметички (если у вас имеются какие - либо продукты) •Подбор уходовой и декоративной косметики по вашему типу кожи •Индивидуальное - обучение в любое удобное время наедине с преподавателем •Все материалы предоставляются (косметика и кисти) •Чат с преподавателем (можно обращаться по окончанию обучения)", "price": "5 900 ₽"}]}, {"name": "Акции", "items": [{"title": "Оформление бровей + ламинирование ресниц", "desc": "В процедуру входит: Ламинирование ресниц и художественное оформление бровей (коррекция и окрашивание). И все это по специальной цене 4000₽ вместо 4500₽", "price": "4 000 ₽"}, {"title": "Знакомство с косметологом -15%", "desc": "Скидка 15% на первое посещение Процедуры по уходу за лицом на выбор Подробности акции можно уточнить у администратора", "price": "1 785 – 3 060 ₽"}, {"title": "Долговременная укладка бровей + ламинирование ресниц", "desc": "В процедуру входит: Ламинирование ресниц и долговременная укладка бровей (коррекция, окрашивание и укладка). И все это по специальной цене 4800₽ вместо 5400₽", "price": "4 800 ₽"}, {"title": "Оформление бровей + ламинирование ресниц Топ-мастер", "desc": "В процедуру входит: Ламинирование ресниц и художественное оформление бровей (коррекция и окрашивание). И все это по специальной цене 4500₽ вместо 5200₽", "price": "4 500 ₽"}, {"title": "Долговременная укладка бровей + ламинирование ресниц Топ-мастер", "desc": "В процедуру входит: Ламинирование ресниц и долговременная укладка бровей (коррекция, окрашивание и укладка). И все это по специальной цене 5400₽ вместо 6100₽", "price": "5 400 ₽"}]}, {"name": "Стрижки и окрашивание", "items": [{"title": "Консультация по окрашиванию (с тест прядью)", "desc": "Процедура пробного осветления волос или проверка на наличие аллергии к составляющим красителя", "price": "500 – 1 000 ₽"}, {"title": "Консультация стилиста (без тест пряди)", "desc": "Консультация специалиста по подбору окрашивания и ухода", "price": "По запросу"}, {"title": "Оформление челки", "desc": "", "price": "950 ₽"}, {"title": "Оформление челки Топ-стилист", "desc": "", "price": "1 200 ₽"}, {"title": "Стрижка женская Младший стилист", "desc": "Обратите внимание, что Младший стилист выполняет не все виды стрижек. Доступные женские стрижки: - ровный срез более 3см; - каре; - каскад базовой сложности; - слои. Для сложных техник запись ведется к стилистам и топ-стилистам.", "price": "2 700 ₽"}, {"title": "Стрижка женская", "desc": "", "price": "3 500 ₽"}, {"title": "Стрижка женская Топ-стилист", "desc": "", "price": "4 500 ₽"}, {"title": "Окрашивание корней младший стилист", "desc": "", "price": "4 800 ₽"}, {"title": "Окрашивание корней", "desc": "", "price": "5 500 ₽"}, {"title": "Окрашивание корней Топ-стилист", "desc": "", "price": "6 500 ₽"}, {"title": "Окрашивание корней+тонирование по длине Младший стилист", "desc": "", "price": "5 500 – 10 000 ₽"}, {"title": "Окрашивание корней+тонирование по длине", "desc": "", "price": "6 000 – 11 000 ₽"}, {"title": "Окрашивание корней + тонирование по длине Топ-стилист", "desc": "", "price": "8 000 – 13 000 ₽"}, {"title": "Осветление корней+тонирование по длине Младший стилист", "desc": "", "price": "6 000 – 10 000 ₽"}, {"title": "Осветление корней+тонирование по длине", "desc": "", "price": "7 000 – 12 000 ₽"}, {"title": "Осветление корней + тонирование по длине Топ-стилист", "desc": "", "price": "9 500 – 14 500 ₽"}, {"title": "Сложное окрашивание (балаяж) Младший стилист", "desc": "", "price": "12 000 – 21 000 ₽"}, {"title": "Сложное окрашивание (балаяж, омбре,airtouch)", "desc": "", "price": "14 000 – 25 000 ₽"}, {"title": "Сложное окрашивание (балаяж, шатуш,airtouch) Топ-стилист", "desc": "", "price": "17 000 – 30 000 ₽"}, {"title": "Контуринг", "desc": "", "price": "8 000 – 13 000 ₽"}, {"title": "Контуринг Топ-стилист", "desc": "", "price": "11 500 – 19 500 ₽"}, {"title": "Окрашивание в один тон Младший стилист", "desc": "", "price": "5 500 – 10 000 ₽"}, {"title": "Окрашивание в один тон", "desc": "", "price": "6 000 – 11 000 ₽"}, {"title": "Окрашивание в один тон Топ-стилист", "desc": "", "price": "8 000 – 13 000 ₽"}, {"title": "Оформление ровного среза (2-3см)", "desc": "Входит мытье головы и укладка Девушки, обращаем ваше внимание, что длина волос выше плеч уже будет считаться как полноценная стрижка, так как выполняется не одним срезом.", "price": "2 200 ₽"}, {"title": "Оформление ровного среза (2-3см) Топ-стилист", "desc": "", "price": "2 400 ₽"}, {"title": "Мытье головы+укладка на брашинг", "desc": "", "price": "1 800 ₽"}, {"title": "Мытье головы+укладка на брашинг Топ-стилист", "desc": "", "price": "2 200 ₽"}, {"title": "Легкие локоны (без мытья)", "desc": "", "price": "1 800 ₽"}, {"title": "Легкие локоны (без мытья) Топ-стилист", "desc": "", "price": "2 100 ₽"}, {"title": "Мытье головы + легкие локоны", "desc": "", "price": "2 400 ₽"}, {"title": "Мытье головы+легкие локоны Топ-стилист", "desc": "", "price": "2 800 ₽"}, {"title": "Мужская стрижка (ручная техника)", "desc": "", "price": "1 900 ₽"}, {"title": "Мужская стрижка (ручная техника) Топ-стилист", "desc": "", "price": "2 500 ₽"}, {"title": "Мужская стрижка машинкой", "desc": "при использовании 1-2 насадок стоимость услуги 1000р, несколько насадок - 1300р", "price": "1 300 – 1 700 ₽"}, {"title": "Мужская стрижка машинкой Топ-стилист", "desc": "", "price": "1 900 ₽"}]}, {"name": "Уход за волосами", "items": [{"title": "Счастье для волос", "desc": "", "price": "4 000 – 10 000 ₽"}, {"title": "Холодный ботокс для волос", "desc": "Получи эффект ухоженных и блестящих волос на несколько месяцев!", "price": "3 000 – 7 500 ₽"}, {"title": "Протеиновая реконструкция волос", "desc": "Процедура для интенсивного восстановления и реконструкции волос. Воссоздает материю волоса, восполняет структурные пустоты, обеспечивает волосам дополнительное питание и мягкость. Результат: способствует глубокому питанию, восстановлению и реконструкции волос. заметно уплотняет его структуру, насыщая необходимыми протеинами и аминокислотами.", "price": "4 000 – 9 000 ₽"}, {"title": "Пилинг кожи головы", "desc": "Процедура очищения кожи головы, восстановления сальных желез, борьба с перхотью и активация роста новых волос. Рекомендуется делать данную процедуру 1-4 раза в месяц.", "price": "1 700 – 3 500 ₽"}, {"title": "Аминокислотный комплекс", "desc": "Специальный комплекс для устранения хрупкости, ломкости, а также восстановления эластичности волос после химических процедур и обесцвечивания. Комплекс возвращает волосам прочность и упругость. Продолжительность эффекта: достигнутый эффект при отсутствии новых повреждающих факторов сохраняется надолго.", "price": "4 000 – 8 000 ₽"}, {"title": "Уход К18", "desc": "K18 – первый продукт, который на самом деле восстанавливает волосы изнутри – на молекулярном уровне. Чем сильнее повреждены волосы, тем более выражен результат. Уход К18 — уникальная последовательность аминокислот, составляющая активный белок (пептид), который проникает в структуру волоса и восстанавливает дисульфидные связи, возвращая волосам силу, блеск, гладкость и эластичность.", "price": "5 000 – 8 000 ₽"}, {"title": "Идеальный блонд Davines", "desc": "Салонный уход Beautiful Things от Davines - трёхэтапный ритуал для идеального блонда. Он удаляет накопленные металлы и загрязнения, восстанавливает структуру волос и защищает цвет. Результат: плотные, гладкие волосы с сияющим оттенком, стойкость цвета до 7 недель. Формулы на 96,5 % состоят из ингредиентов природного происхождения, без силиконов.", "price": "5 000 – 10 000 ₽"}]}, {"name": "Ресницы", "items": [{"title": "Ламинирование ресниц", "desc": "", "price": "2 500 ₽"}, {"title": "Ботокс ресниц", "desc": "", "price": "2 700 ₽"}, {"title": "Ламинирование ресниц Топ-мастер", "desc": "", "price": "2 700 ₽"}, {"title": "Ботокс ресниц Топ-мастер", "desc": "", "price": "2 900 ₽"}, {"title": "Наращивание ресниц (классика)", "desc": "Наращивание ресниц по одной ресничке к вашей ресничке", "price": "2 300 ₽"}, {"title": "Обьем - 1.5D", "desc": "", "price": "2 700 ₽"}, {"title": "Двойной объем - 2D", "desc": "Наращивание ресниц по две реснички к одной вашей", "price": "3 100 ₽"}, {"title": "Тройной объем - 3D", "desc": "Наращивание по три реснички к одной вашей", "price": "3 500 ₽"}, {"title": "Мокрый эффект с растушевкой", "desc": "", "price": "3 100 – 3 500 ₽"}, {"title": "Эффект накладных ресниц", "desc": "", "price": "3 100 – 3 500 ₽"}, {"title": "Эффект лучики", "desc": "", "price": "2 600 – 3 300 ₽"}, {"title": "Наращивание с цветными ресничками", "desc": "", "price": "2 200 – 2 800 ₽"}, {"title": "Наращивание уголков", "desc": "", "price": "2 000 ₽"}, {"title": "Снятие ресниц", "desc": "", "price": "200 ₽"}, {"title": "Окрашивание ресниц", "desc": "Окрашивание ресниц специальной краской", "price": "650 ₽"}, {"title": "Наращивание ресниц «Эффект ламинирования»", "desc": "", "price": "3 100 – 3 500 ₽"}, {"title": "Наращивание ресниц «Эффект накрашенных ресниц»", "desc": "", "price": "3 100 – 3 500 ₽"}, {"title": "Наращивание нижних ресниц", "desc": "", "price": "1 200 ₽"}]}, {"name": "Массаж", "items": [{"title": "Пакет 1. Антицеллюлитный массаж (бедра+ягодицы) + медовое расслабление + банки + обертывание STYX", "desc": "Один из самых эффективных и популярных способов лечения. Его задача – снять отек тканей, улучшить микроциркуляцию и отток лимфы. Курс процедур не только устраняет липодистрофию, но и предотвращает ее появление в будущем. Возможно приобрести абонемент на 10 процедур за 33.300₽ (выгода 3700р)", "price": "3 700 ₽"}, {"title": "Пакет 2. Антицеллюлитный массаж (бедра+ягодицы+бока+живот) + медовое расслабление + банки + обертывание STYX", "desc": "Антицеллюлитный массаж направлен на сжигание подкожных жировых отложений и ликвидацию целлюлитных бугорков, восстановление нормального кровообращения. Приобретайте абонемент на 10 посещений с выгодой 4100 рублей!", "price": "4 100 ₽"}, {"title": "Пакет 3. Антицеллюлитный массаж зон на выбор 60 мин + медовое расслабление", "desc": "В данном комплексе вы сможете выбрать и проработать те зоны, которые вам необходимы. Напоминаем, что видимый эффект от антицеллюлитного массажа вы сможете увидеть только после комплексной проработки. Рекомендуем Вам приобрести абонемент на 10 посещений за 28.800₽ с выгодой 3200 рублей.", "price": "3 200 ₽"}, {"title": "Комплекс: Классический массаж тела + массаж лица (120 мин.)", "desc": "", "price": "4 100 ₽"}, {"title": "Антицеллюлитный массаж (бедра+ягодицы)", "desc": "", "price": "2 900 ₽"}, {"title": "Авторский массаж всего тела", "desc": "", "price": "4 100 ₽"}, {"title": "Классический массаж спины 60 мин", "desc": "Первое средство, к которому можно обратиться для решения ряда проблем со здоровем и повышения общего тонуса организма. Классический массаж снимает напряжение мышц, способствует расслаблению и вытяжению позвоночника, благоприятно влияет и на эмоциональное состояние, позволяет прийти к внутреннему равновесию и гармонии. Возможно приобрести абонемент на 10 процедур за 24300₽ (выгода 2700₽)", "price": "2 700 ₽"}, {"title": "Классический массаж всего тела 1,5 часа", "desc": "Первое средство, к которому можно обратиться для решения ряда проблем со здоровьем и повышения общего тонуса организма. Классический массаж снимает напряжение мышц, способствует расслаблению и вытяжению позвоночника, благоприятно влияет и на эмоциональное состояние, позволяет прийти к внутреннему равновесию и гармонии. Возможно приобрести абонемент на 10 процедур за 29.700₽ (выгода 3300₽)", "price": "3 300 ₽"}, {"title": "Расслабляющий массаж 60 мин", "desc": "Расслабляющий массаж всего тела является процедурой, которая целенаправленно снимает психологическое или физическое напряжение, успокаивает нервную систему, производит разгрузку мышц. Ваши мышцы будут глубоко проработаны. Возможно приобрести абонемент на 10 процедур за 27.000₽ (выгода 3000₽)", "price": "3 000 ₽"}, {"title": "Медовый массаж тела 60 мин", "desc": "Массаж предлагает двойную пользу, ведь совмещает в себе целебную силу меда и массажного воздействия в одной процедуре. И массаж, и мед используются во благо здоровья и красоты веками, их эффективность не вызывает сомнения. Особая массажная техника позволяет меду впитываться кожными покровами быстро и эффективно и буквально сразу включаться в обменные процессы и за счет этого оказывать воздействие на весь организм в целом. Возможно приобрести абонемент на 10 посещений за 23.400₽ (выгода 2600₽)", "price": "2 600 ₽"}, {"title": "Лимфодренажный массаж 60 мин", "desc": "Лимфодренажный массаж — специальная методика мануального воздействия на тело, позволяющая оказать влияние на движение лимфы в организме. Помимо косметического эффекта, лимфодренажный массаж оказывает оздоровительное действие на организм: выведение токсинов, улучшение кровообращения, укрепление иммунитета. Процедуру в такой технике необходимо делать курсом из 7-13 процедур частотой 3 раза в неделю и повторять 2 раза в год. Именно поэтому рекомендуем приобрести выгодный абонемент на 10 посещений всего за 26.100₽ (выгода 2900 рублей).", "price": "2 900 ₽"}, {"title": "Лимфодренажный массаж на все тело 1,5 часа", "desc": "", "price": "3 500 ₽"}, {"title": "Классический массаж лица", "desc": "Данный массаж дает значительные эффекты: улучшает цвет лица, способствует возникновению тонуса мышц и кожи. Классический массаж рекомендуем в качестве ежедневной практики, которая не только дает видимые результаты, но также расслабляет и успокаивает кожу, перезаряжает нервную систему и превосходно снимает стресс. Возможно приобрести абонемент на 10 процедур за 18900₽ (выгода 2100₽)", "price": "2 100 ₽"}, {"title": "Классический массаж лица 30 минут", "desc": "", "price": "1 100 ₽"}, {"title": "Лифтинг массаж лица", "desc": "Методика направлена на оздоровление, омоложение и улучшение состояния кожи лица, шеи и зоны декольте. Массаж поможет добиться эффекта здорового сияния кожи и работает на профилактику возрастных изменений. Особенности массажа: Во время лифтинг массажа мастер деликатно, но глубоко прорабатывает лицевые мышцы, уделяя особенное внимание проблемным зонам. Благодаря лимфодренажной функции улучшается местное кровообращение и ток лимфы. В результате достигается заметный лифтинг-эффект, и кожа выглядит свежее и моложе. Показания к массажу: мимические морщины, усталая кожа, отёки, профилактика и коррекция хроностарения – усугубления носогубной и межбровных складок, опущения верхнего века, возрастных морщин на лице и шее, потери овала лица.", "price": "2 300 ₽"}, {"title": "Массаж головы", "desc": "", "price": "500 ₽"}, {"title": "Массаж шейно-воротниковой зоны", "desc": "", "price": "1 200 ₽"}, {"title": "Массаж ног 30 мин", "desc": "", "price": "1 400 ₽"}, {"title": "Обертывание Styx", "desc": "", "price": "2 300 ₽"}, {"title": "Спортивный массаж всего тела", "desc": "", "price": "2 800 ₽"}, {"title": "Спортивный массаж спины", "desc": "", "price": "2 200 ₽"}, {"title": "Массажное скрабирование всего тела (40мин)", "desc": "", "price": "2 900 ₽"}]}, {"name": "Уход за лицом", "items": [{"title": "Консультация косметолога", "desc": "", "price": "По запросу"}, {"title": "Атравматическая чистка Holy land", "desc": "Атравматическая чистка лица - это способ очищения кожи, который позволяет добиться хороших результатов без травматизации, то есть без механического воздействия. Этот вариант чистки включает в себя пилинги разных групп, за счёт чего обеспечивает последовательное, нетравматичное, но эффективное очищение и выравнивание поверхности кожи. Процедура помогает справиться с такими проблемами как : - гиперкератоз - расширенные поры - жирна, комбинированная,сухая кожа - себорея - поставке - неровные цвет лица - сниженный тонус кожи При необходимости по показаниям, атравматическую чистку можно совмещать с другими , например ультразвуковую или механическую. Всё индивидуально. Уникальная комбинация комплекса фруктовых кислот натурального происхождения обладает широким спектром действия,предназначен для всех типов кожи, в любое время года, что даёт этой программе огромное преимущество. Эту процедуру можно проводить разово и по необходимости курсом 6-8 процедур раз в 7-10 дней.", "price": "3 500 ₽"}, {"title": "Пилинг HL ABR DEEP CLEAN PEEL", "desc": "", "price": "3 000 ₽"}, {"title": "Фракционная мезотерапия рук", "desc": "", "price": "2 900 ₽"}, {"title": "Ультразвуковая чистка лица", "desc": "Ультразвуковая чистка лица (пилинг) – безболезненная и комфортная процедура, во время которой верхний слой эпидермиса удаляют при помощи акустических волн. Кроме очищения кожи, процедура создает противовоспалительный и лифтинговый эффект, выравнивает цвет, повышает эластичность и тонус кожи, устраняет следы акне и отечность. Деликатное безболезненное влияние на кожу, отсутствие термического, химического, грубого механического воздействия, отсутствие побочных эффектов УЗ, при курсовом проведении ультразвукового очищения устойчивый результат сохраняется до 2 месяцев, заметный результат после первого УЗ сеанса, лицо выглядит свежим, чистым, ухоженным.", "price": "2 600 ₽"}, {"title": "Экспресс уход", "desc": "Данная процедура длительностью 45 минут поможет вам устранить шелушение, сухость, неровный тон кожи, а также поможет подготовиться к загару. Мягкое поверхностное очищение кожи, активизация обменных процессов и кровообращения, лимфодренажный эффект, способствует активному насыщению тканей кислородом, повышению эластичности соединительных тканей и оказывает противовоспалительное действие.", "price": "2 900 ₽"}, {"title": "Экспресс чистка лица", "desc": "Чистка лица для тех, кто не хочет тратить много времени. Всего за 45 минут эффективная и приятная процедура очищения кожи лица от скопившихся на ней частичек пыли, грязи, ороговевших клеток эпидермиса. Чистка на основе ферментативного пилинга мягко очищает поверхностный слой кожи. Подойдет для подготовки к мероприятию, для безупречного макияжа. Нет возрастных ограничений.", "price": "2 900 ₽"}, {"title": "Атравматичная чистка спины", "desc": "", "price": "6 000 ₽"}, {"title": "Увлажняющая программа", "desc": "Увлажняющая программа, способствует стабилизации водного баланса и предназначен для защиты кожи лица от пересыхания и негативного воздействия окружающей среды. Гиалуроновая кислота смягчает и питает кожу, снимая раздражение и воспаление, в основе состава маски в завершающем этапе, растительные компоненты помогают дополнить действие сыворотки . Благодаря свойствам аппарата, сыворотка проникает глубже. В завершение процедуры наносим крем для повышения местного иммунитета кожи, великолепно защищая её и делая кожу эластичной и более упругой. Крем моментально впитывается. Показания : - чувствительная - сухая - с признаками увядания - серый цвет лица - шелушение - покраснения", "price": "2 100 ₽"}, {"title": "Глубокое увлажнение", "desc": "Суть процедуры - с помощью специального аппарата наносятся точечные проколы кожи, через которые в кожу проникают активные вещества из косметического средства. Эффект от процедуры: -глубоко увлажняет и питает. -повышает упругость и эластичность кожи. -предотвращает старение. -заметно освежает и омолаживает кожу. -регенерирует и ускоряет поражение питательных активов под кожу. Перед записью необходима предварительная консультация с мастером.", "price": "3 600 ₽"}, {"title": "Лечение акне и контроль жирности кожи", "desc": "Суть процедуры - с помощью специального аппарата наносятся точечные проколы кожи, через которые в кожу проникают активные вещества из косметического средства. Эффект от процедуры: -матирует, сужает поры и улучшает цвет лица. -стимулирует синтез коллагенах -предупреждает покраснения кожи. -нормализует водный и жировой баланс. -способствует устрашению пятен от акне. Перед записью необходима предварительная консультация с мастером.", "price": "3 600 ₽"}, {"title": "Экстра Лифтинг", "desc": "Суть процедуры - с помощью специального аппарата наносятся точечные проколы кожи, через которые в кожу проникают активные вещества из косметического средства. Эффект от процедуры: -моментальное подтягивание. -незамедлительный видимый эффект. -упругость кожи и борьба с морщинами. -гладкость и свежесть кожи. -разглаживание возрастных и мимических морщин. Перед записью необходима предварительная консультация с мастером.", "price": "3 600 ₽"}, {"title": "Подтягивающая процедура \"AGE CONTROL SUPER-LIFT\" (35+)", "desc": "Подтягивающая процедура \"AGE CONTROL SUPER-LIFT\" Название говорит само за себя ,мы контролируем возраст! Суперсовременная линия для ухода за увядающей кожей и профилактика старения всех типов кожи. Эксклюзивные ингредиенты составов стимулируют синтез коллагена и межклеточного пространства, за счёт чего повышается уровень влаги. Кожа приходит в норму , улучшается тонус и упругость кожи. Эти процессы ускоряют обновление эпидермиса, нейтрализуют свободные радикалы и защищают кожу от внешних воздействий.", "price": "3 000 ₽"}, {"title": "Комбинированный пилинг на основе фруктовых кислот (16-35)", "desc": "Комбинированный поверхностный пилинг для лица на основе фруктовых кислот. Процедура безболезненная ,так как фруктовые кислоты в минимальной концентрации 8% . Это деликатное поверхностное очищение и выравнивание поверхности кожи. После процедуры улучшается цвет лица, сужаются поры, повышается уровень влаги, укрепляются сосуды за счёт активации микроциркуляции, крема и сыворотки которые вы используете дома смогут проникать глубже и соответственно результат от домашнего ухода будет гораздо лучше . Противовоспалительное действие пилинга подсушивает единичные воспалительные элементы . Пилинг проводится курсом от 6-8 процедур. Показания: - неровный тон кожи - гиперкератоз - пигментация - сухая, комбинированная,жирная кожа - расширение поры", "price": "2 800 ₽"}, {"title": "Гимнастика для лица", "desc": "", "price": "13 800 ₽"}, {"title": "Буккальный самомассаж", "desc": "", "price": "3 500 ₽"}]}, {"name": "Лазерная эпиляция", "items": [{"title": "Первый сеанс лазерной эпиляции", "desc": "Первая процедура бесплатно. Зоны на выбор: бикини классическое, подмышки, лицо", "price": "Бесплатно / по запросу"}, {"title": "Пакет №1: Бикини + подмышки", "desc": "Пакет №1: Бикини + подмышки", "price": "2 090 ₽"}, {"title": "Пакет №2: Бикини + подмышки + голени + пальчики ног", "desc": "Пакет №2: Бикини + подмышки + голени + пальчики ног", "price": "4 590 ₽"}, {"title": "Пакет №3: Бикини + подмышки + руки + ноги полностью", "desc": "Пакет №3: Бикини + подмышки + руки + ноги полностью", "price": "7 590 ₽"}, {"title": "Пакет №4: Бикини + подмышки + руки + ноги + живот + поясница + ягодицы + лицо", "desc": "Пакет №4: Бикини + подмышки + руки + ноги + живот + поясница + ягодицы + лицо", "price": "8 990 ₽"}, {"title": "№5 лицо полностью", "desc": "", "price": "2 090 ₽"}, {"title": "Ноги полностью", "desc": "", "price": "6 890 ₽"}, {"title": "Поясница", "desc": "", "price": "1 390 ₽"}, {"title": "Усики", "desc": "", "price": "390 ₽"}, {"title": "Подбородок", "desc": "", "price": "690 ₽"}, {"title": "Руки до локтя", "desc": "", "price": "1 490 ₽"}, {"title": "Руки полностью", "desc": "", "price": "2 090 ₽"}, {"title": "Подмышки", "desc": "", "price": "800 ₽"}, {"title": "Живот полностью", "desc": "", "price": "800 ₽"}, {"title": "Бедра", "desc": "", "price": "4 190 ₽"}, {"title": "Полоска на животе", "desc": "", "price": "260 ₽"}, {"title": "Бикини глубокое", "desc": "", "price": "1 600 ₽"}, {"title": "Бикини среднее", "desc": "", "price": "1 200 ₽"}, {"title": "Бикини классическое", "desc": "", "price": "1 000 ₽"}, {"title": "Ягодицы", "desc": "", "price": "1 000 ₽"}, {"title": "Голени", "desc": "", "price": "3 490 ₽"}, {"title": "Спина полностью", "desc": "", "price": "3 490 ₽"}, {"title": "Шея", "desc": "", "price": "1 000 ₽"}, {"title": "Грудь", "desc": "", "price": "1 390 ₽"}, {"title": "Бакенбарды", "desc": "", "price": "690 ₽"}, {"title": "Щеки", "desc": "", "price": "1 000 ₽"}, {"title": "Плечи", "desc": "", "price": "1 390 ₽"}, {"title": "Межбровье", "desc": "", "price": "260 ₽"}, {"title": "Пакет №1 Бикини+подмышки Топ-мастер", "desc": "", "price": "2 290 ₽"}, {"title": "Пакет №2 Бикини+подмышки+ голени+пальчики ног Топ-мастер", "desc": "", "price": "5 390 ₽"}, {"title": "Пакет №3 Бикини+подмышки+руки+ноги полностью Топ-мастер", "desc": "", "price": "9 090 ₽"}, {"title": "Пакет №4 Бикини+подмышки+руки+ноги+живот+поясница+ягодицы+лицо Топ-мастер", "desc": "", "price": "10 690 ₽"}, {"title": "Пакет №5: Лицо полностью Топ-мастер", "desc": "", "price": "2 290 ₽"}, {"title": "Лазер Межбровье Топ-мастер", "desc": "", "price": "320 ₽"}, {"title": "Лазер Шея Топ-мастер", "desc": "", "price": "1 150 ₽"}, {"title": "Лазер Щеки Топ-мастер", "desc": "", "price": "1 600 ₽"}, {"title": "Лазер Бакенбарды Топ-мастер", "desc": "", "price": "800 ₽"}, {"title": "Лазер Усики Топ-мастер", "desc": "", "price": "520 ₽"}, {"title": "Лазер подбородок Топ-мастер", "desc": "", "price": "800 ₽"}, {"title": "Лазер Руки до локтя Топ-мастер", "desc": "", "price": "1 890 ₽"}, {"title": "Лазер Руки полностью Топ-мастер", "desc": "", "price": "2 290 ₽"}, {"title": "Лазер Подмышки Топ-мастер", "desc": "", "price": "1 000 ₽"}, {"title": "Лазер Плечи Топ-мастер", "desc": "", "price": "1 600 ₽"}, {"title": "Лазер Спина полностью Топ-мастер", "desc": "", "price": "4 090 ₽"}, {"title": "Лазер Поясница Топ-мастер", "desc": "", "price": "990 ₽"}, {"title": "Лазер Живот полностью Топ-мастер", "desc": "", "price": "990 ₽"}, {"title": "Лазер Полоска на животе Топ-мастер", "desc": "", "price": "350 ₽"}, {"title": "Лазер Бикини глубокое Топ-мастер", "desc": "", "price": "1 990 ₽"}, {"title": "Лазер Бикини среднее Топ-мастер", "desc": "", "price": "1 490 ₽"}, {"title": "Лазер Бикини классические Топ-мастер", "desc": "", "price": "1 190 ₽"}, {"title": "Лазер Ягодицы Топ-мастер", "desc": "", "price": "1 190 ₽"}, {"title": "Лазер Голени Топ-мастер", "desc": "", "price": "4 090 ₽"}, {"title": "Лазер Бедра Топ-мастер", "desc": "", "price": "4 990 ₽"}, {"title": "Лазер Ноги полностью Топ-мастер", "desc": "", "price": "8 290 ₽"}, {"title": "Лазер Грудь", "desc": "", "price": "1 390 ₽"}, {"title": "Лазер Ореолы", "desc": "", "price": "790 ₽"}]}, {"name": "Лазерная эпиляция. Мужской прайс.", "items": [{"title": "Муж Лазер Пакет №1: Бикини + подмышки", "desc": "", "price": "3 090 ₽"}, {"title": "Муж Лазер Пакет №2: Бикини + подмышки + голени + пальчики ног", "desc": "", "price": "6 890 ₽"}, {"title": "Муж Лазер Пакет №3 Бикини (любое) + подмышки + руки + ноги полностью", "desc": "", "price": "9 590 ₽"}, {"title": "Муж Лазер Пакет №4 Бикини (любое) + подмышки + руки + ноги полностью + пальчики +животик +поясница+ ягодицы+лицо", "desc": "", "price": "11 600 ₽"}, {"title": "Муж Лазер Пакет №5 Лицо полностью", "desc": "", "price": "2 090 ₽"}, {"title": "Муж Лазер Полоска на животе", "desc": "", "price": "390 ₽"}, {"title": "Муж Лазер Живот полностью", "desc": "", "price": "1 090 ₽"}, {"title": "Муж Лазер Подбородок", "desc": "", "price": "690 ₽"}, {"title": "Муж Лазер Усики", "desc": "", "price": "390 ₽"}, {"title": "Муж Лазер Бекенбарды", "desc": "", "price": "690 ₽"}, {"title": "Муж Лазер Щеки", "desc": "", "price": "1 390 ₽"}, {"title": "Муж Лазер Шея", "desc": "", "price": "1 790 ₽"}, {"title": "Муж Лазер Плечи", "desc": "", "price": "2 090 ₽"}, {"title": "Муж Лазер Межбровье", "desc": "", "price": "260 ₽"}, {"title": "Муж Лазер Подмышки", "desc": "", "price": "1 190 ₽"}, {"title": "Муж Лазер Руки", "desc": "", "price": "2 690 ₽"}, {"title": "Муж Лазер Ноги полностью", "desc": "", "price": "7 390 ₽"}, {"title": "Муж Лазер Бедра", "desc": "", "price": "4 190 ₽"}, {"title": "Муж Лазер Голени", "desc": "", "price": "3 990 ₽"}, {"title": "Муж Лазер Ягодицы", "desc": "", "price": "1 190 ₽"}, {"title": "Муж Лазер Поясница", "desc": "", "price": "790 ₽"}, {"title": "Муж Лазер Грудь", "desc": "", "price": "2 090 ₽"}, {"title": "Муж Лазер Спина полностью", "desc": "", "price": "3 990 ₽"}]}, {"name": "Шугаринг", "items": [{"title": "Пакет 1: Глубокое бикини + подмышки", "desc": "", "price": "2 300 ₽"}, {"title": "Пакет 2: Глубокое бикини+подмышки+голени", "desc": "", "price": "3 500 ₽"}, {"title": "Пакет 3: Глубокое бикини+подмышки+голени+руки до локтя", "desc": "", "price": "4 300 ₽"}, {"title": "Пакет 4: Глубокое бикини+подмышки+ноги полностью", "desc": "", "price": "4 600 ₽"}, {"title": "Бикини глубокое", "desc": "Тотальное удаление волос с лобка, половых губ, межъягодичной складки", "price": "1 900 ₽"}, {"title": "Бикини среднее", "desc": "Шугаринг на внутренней стороне бедра, по линии трусиков и с половых губ", "price": "1 400 ₽"}, {"title": "Бикини классическое", "desc": "Шугаринг по линии трусиков", "price": "1 200 ₽"}, {"title": "Ноги полностью", "desc": "Шугаринг ног от кончиков пальцев до линии бикини, включая коленку", "price": "2 300 ₽"}, {"title": "Бедра", "desc": "Шугаринг бедер до линии бикини, включая коленку", "price": "1 200 ₽"}, {"title": "Голени", "desc": "Шугаринг голени от кончиков пальцев, включая коленку", "price": "1 200 ₽"}, {"title": "Подмышки", "desc": "Шугаринг подмышечных впадин", "price": "700 ₽"}, {"title": "Полоска на животе", "desc": "Шугаринг полоски на животе от линии бикини до пупка", "price": "410 ₽"}, {"title": "Живот полностью", "desc": "Шугаринг живота", "price": "550 ₽"}, {"title": "Руки до локтя", "desc": "Шугаринг рук от кончиков пальцев до локтя", "price": "800 ₽"}, {"title": "Руки полностью", "desc": "Шугаринг всей поверхности рук, включая кончики пальцев", "price": "1 200 ₽"}, {"title": "Ягодицы", "desc": "Шугаринг ягодиц", "price": "600 ₽"}, {"title": "Подбородок", "desc": "Шугаринг подбородка", "price": "350 ₽"}, {"title": "Поясница", "desc": "Шугаринг поясницы", "price": "550 ₽"}, {"title": "Шуга Полоска на животе Топ-мастер", "desc": "", "price": "700 ₽"}, {"title": "Шуга Подбородок Топ-мастер", "desc": "", "price": "700 ₽"}, {"title": "Шуга Поясница Топ-мастер", "desc": "", "price": "1 100 ₽"}, {"title": "Шуга Ягодицы Топ-мастер", "desc": "", "price": "1 000 ₽"}, {"title": "Шуга Бикини Глубокое Топ-мастер", "desc": "", "price": "2 100 ₽"}, {"title": "Шуга Бикини среднее Топ-мастер", "desc": "", "price": "1 800 ₽"}, {"title": "Шуга Бикини классическое Топ-мастер", "desc": "", "price": "1 300 ₽"}, {"title": "Шуга Подмышки Топ-мастер", "desc": "", "price": "900 ₽"}, {"title": "Шуга Шея Топ-мастер", "desc": "", "price": "1 000 ₽"}, {"title": "Шуга Бакенбарды Топ-мастер", "desc": "", "price": "700 ₽"}, {"title": "Шуга Верхняя губа Топ-мастер", "desc": "", "price": "700 ₽"}, {"title": "Шуга Бакенбарды", "desc": "", "price": "350 ₽"}, {"title": "Шуга Усики", "desc": "", "price": "350 ₽"}]}, {"name": "Маникюр", "items": [{"title": "Покрытие гель-лак однотонное (снятие и маникюр включен)", "desc": "Аппаратный маникюр (обработка кутикулы техниками аппаратного и обрезного маникюра) + однотонное покрытие ногтей гель-лак +снятие старого покрытия", "price": "2 700 ₽"}, {"title": "Покрытие гель-лак однотонное Топ-мастер", "desc": "Маникюр и снятие старого покрытия включено в стоимость.", "price": "3 100 ₽"}, {"title": "Покрытие гель-лак + дизайн (снятие и маникюр включен)", "desc": "Аппаратный маникюр (обработка кутикулы техниками аппаратного и обрезного маникюра) + покрытие ногтей с дизайном любой сложности + снятие старого покрытия", "price": "2 900 ₽"}, {"title": "Покрытие гель-лак + дизайн Топ-мастер", "desc": "Маникюр и снятие старого покрытия включено в стоимость.", "price": "3 400 ₽"}, {"title": "Комплекс \"Все включено\" (маникюр с покрытием+восстановление архитектуры ногтей)", "desc": "", "price": "3 500 ₽"}, {"title": "Комплекс \"Все включено\" Топ-мастер (маникюр с покрытием+восстановление архитектуры ногтей)", "desc": "", "price": "3 900 ₽"}, {"title": "Маникюр без покрытия", "desc": "Обработка кутикулы, включающая в себя аппаратный и обрезной маникюр, выравнивание длины ногтей. Если потребуется, снятие старого покрытия включается в стоимость", "price": "1 900 ₽"}, {"title": "Маникюр без покрытия Топ-мастер", "desc": "Снятие старого покрытия включено в стоимость.", "price": "2 300 ₽"}, {"title": "Японский маникюр", "desc": "Девушки, предупреждаем, что японский маникюр мы сможем сделать если вы ходили до этого без покрытия не менее двух недель", "price": "2 600 ₽"}, {"title": "Маникюр без покрытия + Восстановление ногтей IBX", "desc": "IBX – это первое восстанавливающее средство для проблемных ногтей. И это не просто новый продукт: это новая профессиональная салонная процедура, для слабых и поврежденных ногтей. Главное отличие IBX от множества укрепляющих покрытий, представленных на рынке в том, что в отличие от традиционных средств, IBX сцепляется с поверхностью ногтя и проникает в саму ее структуру. Поэтому он не снимается жидкостью для снятия акрила и гель-лаков, а отрастает только вместе с натуральным ногтем, и удалить его можно только срезав. Область применения IBX System очень широка! Так, препарат используется: - для восстановления в особенности слабых, тонких и поврежденных ногтей; - для исправления проблемных ногтей, в том числе устранения конкретных повреждений, таких, как сколы, отслоения на свободном крае ногтя; - в качестве полного защитного слоя под покрытие лаком, гелем, гель-лаком для ногтей. В первую очередь, IBX - превосходное средство для сохранения ваших натуральных ногтей! Препарат способствует улучшению состояния ногтей и стимуляции их роста, при этом не высушивая ногтевую пластину. IBX увлажняет и питает ноготь изнутри, укрепляя его изнутри. IBX Repair - полимеризующийся мономер. Средство восстанавливает ногтевую пластину, заполняет неровности, склеивая чешуйки. Уже спустя несколько процедур вы увидите реальные результаты: заполняются трещины, глубокие бороздки и выравнивается ногтевая пластина, улучшается внешняя эстетика ногтя. Кроме того, интенсивная терапия IBX System используется для улучшения состояния ногтевой пластины перед любым покрытием. В том числе и под гель-лак. В этом случае IBX действует как \"двухсторонний скотч\", давая возможность герметизировать поврежденные участки. В итоге, он создает защитный слой, способствует уменьшению белых пятен, которые могут появляться при использовании геля для ногтей. Таким образом, специалисты рекомендуют использовать IBX System в двух случаях: как средство для укрепления ногтевой пластины, если вы хотите отрастить более длинные ногти, и как защитное средство для ногтей под покрытие гель-лаком. Система IBX состоит из двух препаратов, которые никогда не используются по отдельности. В среднем необходимо примерно 2-15 процедур.", "price": "2 500 ₽"}, {"title": "Маникюр без покрытия + Восстановление ногтей IBX Топ-мастер", "desc": "", "price": "2 900 ₽"}, {"title": "Моделирование (наращивание) ногтей", "desc": "Моделирование ногтей гелем", "price": "4 600 ₽"}, {"title": "Наращивание ногтей экстра-длины", "desc": "", "price": "5 400 ₽"}, {"title": "Парафинотерапия", "desc": "Парафинотерапия — натуральная и результативная процедура, помогающая не только устранить внешние дефекты и недостатки, но и оказывающая лечебное воздействие. Методика основана на применении специальной парафиновой пленки, которая создает парниковый эффект. Действие парафинотерапии: - отбеливание кожи; - омоложение и очищение кожного покрова; - мощное увлажнение; - защита от трещинок и сухости; - лимфодренажный эффект.", "price": "500 ₽"}, {"title": "Снятие гель-лака перед покрытием/только снятие", "desc": "Снятие покрытия ногтей с последующим покрытием выполняется бесплатно, снятие без последующего покрытия выполняется по стоимости 400 рублей.", "price": "400 ₽"}, {"title": "Снятие смоделированных ногтей", "desc": "Снятие смоделированных (нарощенных) ногтей", "price": "490 ₽"}, {"title": "Мужской маникюр", "desc": "", "price": "2 100 ₽"}, {"title": "Мужской маникюр Топ-мастер", "desc": "", "price": "2 600 ₽"}, {"title": "Мужской маникюр Мастер-преподаватель", "desc": "", "price": "2 600 ₽"}, {"title": "Моделирование (наращивание) ногтей Мастер-преподаватель", "desc": "", "price": "4 600 ₽"}, {"title": "Аппаратный маникюр Мастер-преподаватель", "desc": "", "price": "2 300 ₽"}, {"title": "Покрытие гель-лак +дизайн Мастер-преподаватель", "desc": "", "price": "3 400 ₽"}, {"title": "Покрытие гель-лак однотонное Мастер-преподаватель", "desc": "", "price": "3 100 ₽"}, {"title": "Комплекс \"Все включено с дизайном\" (маникюр с покрытием+восстановление архитектуры ногтей + дизайн) То-мастер", "desc": "", "price": "4 200 ₽"}, {"title": "Комплекс \"Все включено с дизайном\" (маникюр с покрытием+восстановление архитектуры ногтей + дизайн)", "desc": "", "price": "3 700 ₽"}]}, {"name": "Педикюр", "items": [{"title": "Экспресс педикюр", "desc": "Аппаратный педикюр только пальчиков с последующим покрытием гель-лак + снятие старого покрытия", "price": "2 800 ₽"}, {"title": "Экспресс педикюр пальчиков без покрытия", "desc": "Снятие старого покрытия включено в стоимость", "price": "2 100 ₽"}, {"title": "Экспресс педикюр Топ-мастер", "desc": "Аппаратный педикюр только пальчиков с последующим покрытием гель-лаком + снятие старого покрытия", "price": "3 300 ₽"}, {"title": "Экспресс педикюр пальчиков без покрытия Топ-мастер", "desc": "Если потребуется снятие старого покрытия, то дополнительная плата не предусмотрена, снятие будет бесплатно", "price": "2 600 ₽"}, {"title": "Аппаратный педикюр без покрытия", "desc": "Аппаратный педикюр стопы и пальчиков без покрытия + снятие старого покрытия, если потребуется", "price": "2 800 ₽"}, {"title": "Аппаратный педикюр (покрытие гель-лак+снятие)", "desc": "Аппаратный педикюр (обработка стопы и пальчиков) с последующим покрытием гель-лаком + снятие старого покрытия", "price": "3 500 ₽"}, {"title": "Аппаратный педикюр без покрытия Топ-мастер", "desc": "Аппаратный педикюр (обработка стопы и пальчиков) + снятие старого покрытия", "price": "3 300 ₽"}, {"title": "Аппаратный педикюр + покрытие гель-лак+снятие Топ-мастер", "desc": "Аппаратный педикюр (обработка стопы и пальчиков) с последующим покрытием гель-лаком + снятие старого покрытия", "price": "3 900 ₽"}, {"title": "Golden Trace без покрытия", "desc": "Педикюр Golden Trace является инновационным направлением в уходе за кожей, он тут же попал в разряд must-have ведущих мастеров и их клиентов. Он полностью атравматичен и не требует замачивания, сухого спиливания и прочих изнуряющих процедур. При этом, дает превосходные результаты – любые ножки после данного педикюра становятся нежными, как у ребенка. Косметика Golden Trace произведена на основе энзимов, которые способствуют восстановлению кожи и разрушению мертвых тканей. В состав входят мицеллы и фруктовые кислоты, а также другие натуральные компоненты, которые обеспечивают комплексный уход за ногами. Какие проблемы можно решить с помощью кислотного педикюра Golden Trace? - Чрезмерное потение стоп - Склонность к появлению мозолей - Гиперкератоз - Вросшие ногти - Глубокие трещины и раны Преимущества кислотного педикюра Golden Trace - Входящие в состав энзимы разрушают мертвые ткани и омолаживают кожу ног - Уникальная мицеллярная структура – мицеллы собирают на себя ороговения, пыль, мертвые клетки на стопе, проникают вглубь кожи и подготавливают ее к регенерации - Качественный состав - Процедура позволяет полностью расслабиться и не вызывает никакого дискомфорта - Подходит для чувствительной и воспаленной кожи. Не сушит, не сжигает, не дает ожогов. Активно увлажняет и не истончает кожу стоп - Работает на любой коже стоп, в том числе, кожи с образованием твердых, желтых омозолелостей, трещин - Процедура безопасна для беременных, гипертоников и подростков Самое главное – данный педикюр имеет пролонгированный эффект. Чтобы поддерживать гладкость стоп, отсутствие омозолелостей и гиперкератоза, достаточно делать его 1 раз в месяц Этапы процедуры 1) Мицеллярное очищение Раствор со взвешенными мицеллами, попадая на кожу, \"притягивает\" грязь и жир, совершенно не повреждая эпидермис. В результате, кожа стоп становится светлой, увлажненной, бархатистой и ухоженной. Он имеет антисептическое и антибактериальное воздействие, поддерживает здоровую мантию кожи 2) Двухфазный ферментативный пилинг Размягчает, осветляет, увлажняет, обновляет кожу стоп благодаря имеющимся в составе папаину и молочной кислоте 3) Шлифовка 4) Питание и увлажнение кожи", "price": "3 600 ₽"}, {"title": "Golden Trace с покрытием гель лак", "desc": "Педикюр Golden Trace является инновационным направлением в уходе за кожей, он тут же попал в разряд must-have ведущих мастеров и их клиентов. Он полностью атравматичен и не требует замачивания, сухого спиливания и прочих изнуряющих процедур. При этом, дает превосходные результаты – любые ножки после данного педикюра становятся нежными, как у ребенка. Косметика Golden Trace произведена на основе энзимов, которые способствуют восстановлению кожи и разрушению мертвых тканей. В состав входят мицеллы и фруктовые кислоты, а также другие натуральные компоненты, которые обеспечивают комплексный уход за ногами. Какие проблемы можно решить с помощью кислотного педикюра Golden Trace? - Чрезмерное потение стоп - Склонность к появлению мозолей - Гиперкератоз - Вросшие ногти - Глубокие трещины и раны Преимущества кислотного педикюра Golden Trace - Входящие в состав энзимы разрушают мертвые ткани и омолаживают кожу ног - Уникальная мицеллярная структура – мицеллы собирают на себя ороговения, пыль, мертвые клетки на стопе, проникают вглубь кожи и подготавливают ее к регенерации - Качественный состав - Процедура позволяет полностью расслабиться и не вызывает никакого дискомфорта - Подходит для чувствительной и воспаленной кожи. Не сушит, не сжигает, не дает ожогов. Активно увлажняет и не истончает кожу стоп - Работает на любой коже стоп, в том числе, кожи с образованием твердых, желтых омозолелостей, трещин - Процедура безопасна для беременных, гипертоников и подростков Самое главное – данный педикюр имеет пролонгированный эффект. Чтобы поддерживать гладкость стоп, отсутствие омозолелостей и гиперкератоза, достаточно делать его 1 раз в месяц Этапы процедуры 1) Мицеллярное очищение Раствор со взвешенными мицеллами, попадая на кожу, \"притягивает\" грязь и жир, совершенно не повреждая эпидермис. В результате, кожа стоп становится светлой, увлажненной, бархатистой и ухоженной. Он имеет антисептическое и антибактериальное воздействие, поддерживает здоровую мантию кожи 2) Двухфазный ферментативный пилинг Размягчает, осветляет, увлажняет, обновляет кожу стоп благодаря имеющимся в составе папаину и молочной кислоте 3) Шлифовка 4) Питание и увлажнение кожи", "price": "4 300 ₽"}, {"title": "Снятие гель-лака (педикюр)", "desc": "Снятие гель-лака с последующем покрытие бесплатно и включено в стоимость педикюра, снятие без последующего покрытия - 300 рублей", "price": "300 ₽"}, {"title": "Работа с вросшим ногтем", "desc": "", "price": "600 – 1 700 ₽"}, {"title": "Удаление онихогрифоза", "desc": "", "price": "600 – 800 ₽"}, {"title": "Зачистка онихолизиса", "desc": "", "price": "350 – 1 150 ₽"}, {"title": "Установка тампонады", "desc": "", "price": "120 – 350 ₽"}, {"title": "Мужской педикюр Мастер-преподаватель", "desc": "", "price": "3 500 ₽"}, {"title": "Экспресс педикюр пальчиков без покрытия Мастер-преподаватель", "desc": "", "price": "2 600 ₽"}, {"title": "Экспресс педикюр Мастер-преподаватель", "desc": "", "price": "3 300 ₽"}, {"title": "Аппаратный педикюр без покрытия Мастер-преподаватель", "desc": "", "price": "3 300 ₽"}, {"title": "Аппаратный педикюр (покрытие гель-лак+снятие) Мастер-преподаватель", "desc": "", "price": "3 900 ₽"}, {"title": "Golden Trace с покрытием гель лак Мастер-преподаватель", "desc": "", "price": "4 300 ₽"}, {"title": "Golden Trace без покрытия Мастер-преподаватель", "desc": "", "price": "3 600 ₽"}, {"title": "Мужской педикюр", "desc": "", "price": "3 500 ₽"}]}, {"name": "Художественное оформление бровей", "items": [{"title": "Художественное оформление бровей", "desc": "Построение архитектуры бровей+окрашивание бровей хной или краской", "price": "2 000 ₽"}, {"title": "Художественное оформление бровей Топ-мастер", "desc": "", "price": "2 500 ₽"}, {"title": "Коррекция бровей", "desc": "Коррекция формы брови пинцетом, нитью или воском.", "price": "1 100 ₽"}, {"title": "Долговременная укладка бровей", "desc": "Долговременная укладка бровей- это стандартный домашний уход за бровями, только он не до первого дождя или похода в спортзал, он на несколько недель. Это настоящая находка в индустрии красоты. Мастер придаёт бровям надлежащую форму и наносит фиксирующий гель, после проводит коррекцию и окрашивание. В итоге получаются идеальные брови, которые не меняют форму ни при каких обстоятельствах — её не портит ни снег, ни град, ни ветер в лицо, с ней не нужно возиться по утрам, не нужно снимать вечерами. Фактически, укладка бровей на долгое время позволяет забыть о любых возможных проблемах. Волоски становятся послушными. Кому необходима данная процедура: обладательницы бровей с жесткими волосками, на укладку которых нужно тратить много времени — но результат всё равно долго не держится; девушки с густыми бровями, уложить которые каждый раз мучение, на которое вечно не хватает сил, времени и терпения; обладательницы неправильно растущих бровей, которые выбиваются из общей линии, растут вкривь и вкось и с которыми в домашних условиях сложно что-то сделать. Девушки с тонкой, пряморастущей формой бровей, которым хочется, чтобы брови были объёмнее; Основное показание к долговременной укладке — непослушные, лохматые брови, которым укладка жизненно необходима, но в домашних условиях их практически невозможно заставить её сохранить.", "price": "2 900 ₽"}, {"title": "Долговременная укладка бровей Топ-мастер", "desc": "", "price": "3 400 ₽"}, {"title": "Протеиновое восстановление бровей", "desc": "Процедура для восстановление структуры бровей, их глубокого увлажнения и питания. Включает в себя коррекцию и окрашивание.", "price": "3 200 ₽"}, {"title": "Протеиновое восстановление бровей Топ-мастер", "desc": "", "price": "3 600 ₽"}, {"title": "Окрашивание бровей без коррекции", "desc": "Окрашивание бровей краской или хной в подходящий для Вас цвет.", "price": "1 300 ₽"}, {"title": "Удаление волос над верхней губой воском Lycon", "desc": "", "price": "300 ₽"}, {"title": "Мужская коррекция без окрашивания", "desc": "", "price": "1 300 ₽"}, {"title": "Коррекция бровей Топ-мастер", "desc": "", "price": "1 300 ₽"}]}, {"name": "Прически", "items": [{"title": "Прическа", "desc": "Локоны и укладка волос - 1800-2100₽ Собранные волосы - 2400 -3000₽ Дорогие клиенты, обратите внимание! Мытье волос перед прической или укладкой: — вечером перед сном вымыть и обязательно высушить (чтобы на волосах не оставалось некрасивых заломов, которые в прическе могут быть видны); — не желательно мыть голову утром перед приходом к стилисту, если визит запланирован на утро (это увеличит время выполнения прически, т.к. совершенно чистые волосы будут «рассыпаться»); — если у Вас совсем нет времени на то, чтобы помыть голову вечером, то выберите один из вариантов: утро, за день до прически или не мыть вообще (если голова «свежая» и волосы скорее сухие, чем жирные).", "price": "2 400 – 3 000 ₽"}]}, {"name": "Макияж", "items": [{"title": "Экспресс-образ", "desc": "Дневной легкий макияж и легкая укладка (локоны) Для того чтобы макияж идеально ложился на кожу, необходима минимальная подготовка: ♡Накануне мероприятия можно сделать лёгкий скраб в домашних условиях ♡Либо воспользоваться услугой \"экспресс чистка лица\" у нашего косметолога *Накладные ресницы не входят в данный вид макияжа", "price": "3 600 ₽"}, {"title": "Экспресс-образ Топ-мастер", "desc": "Дневной легкий макияж и легкая укладка (локоны) Для того чтобы макияж идеально ложился на кожу, необходима минимальная подготовка: ♡Накануне мероприятия можно сделать лёгкий скраб в домашних условиях ♡Либо воспользоваться услугой \"экспресс чистка лица\" у нашего косметолога *Накладные ресницы не входят в данный вид макияжа", "price": "4 800 ₽"}, {"title": "Макияж nude", "desc": "Максимально естественный образ - сияющая кожа, легкий румянец, открытый взгляд и нежные губы. В макияж входит: -легкая тональная основа -натуральный контуринг лица -оформление бровей -нюдовые тени матовые/сияющие -естественный оттенок помады без проработки контура губ -окрашивание ресниц (при необходимости с добавлением нескольких пучков)", "price": "2 400 ₽"}, {"title": "Макияж nude Топ-мастер", "desc": "Максимально естественный образ - сияющая кожа, легкий румянец, открытый взгляд и нежные губы. В макияж входит: -легкая тональная основа -натуральный контуринг лица -оформление бровей -нюдовые тени матовые/сияющие -естественный оттенок помады без проработки контура губ -окрашивание ресниц (при необходимости с добавлением нескольких пучков)", "price": "3 600 ₽"}, {"title": "Макияж", "desc": "Для того чтобы макияж идеально ложился на кожу, необходима минимальная подготовка: ♡Накануне мероприятия можно сделать лёгкий скраб в домашних условиях ♡Либо воспользоваться услугой \"экспресс чистка лица\" у нашего косметолога", "price": "3 000 – 4 200 ₽"}, {"title": "Макияж Топ-визажист", "desc": "Нюдовый макияж -2000р, вечерний и креативный макияж - 3500р", "price": "4 800 – 6 000 ₽"}]}, {"name": "Свадебный образ", "items": [{"title": "Свадебный макияж", "desc": "Для того чтобы макияж идеально ложился на кожу, необходима минимальная подготовка: ♡Накануне мероприятия можно сделать лёгкий скраб в домашних условиях ♡Либо воспользоваться услугой \"экспресс чистка лица\" у нашего косметолога", "price": "5 000 ₽"}, {"title": "Свадебная прическа", "desc": "Дорогие клиенты, обратите внимание! Мытье волос перед прической или укладкой: — вечером перед сном вымыть и обязательно высушить (чтобы на волосах не оставалось некрасивых заломов, которые в прическе могут быть видны); — не желательно мыть голову утром перед приходом к стилисту, если визит запланирован на утро (это увеличит время выполнения прически, т.к. совершенно чистые волосы будут «рассыпаться»); — если у Вас совсем нет времени на то, чтобы помыть голову вечером, то выберите один из вариантов: утро, за день до прически или не мыть вообще (если голова «свежая» и волосы скорее сухие, чем жирные).", "price": "5 000 ₽"}, {"title": "Репетиция свадебного образа макияж", "desc": "Репетиция свадебной прически поможет вам сэкономить время в самый важный для вас день в будущем. Основным плюсом для вас станет отсутствие неприятных сюрпризов за несколько часов до свадебной церемонии. Второе важное обстоятельство, говорящее в пользу репетиции — это человеческий фактор. Стилист, которого вы выбрали на сайте, может иметь богатый опыт работы и внушительное портфолио, но при личной встрече может оказаться, что это просто не ваш человек. Также хотелось бы упомянуть, что ни одна даже самая дорогая и качественная марка профессиональной косметики не может гарантировать отсутствия аллергических реакций. Чтобы исключить в праздничный день возможность покрасневших глаз и других неприятностей, потратьте время на репетицию. Репетиция нужна не только вам, но и стилисту. Учитывая особенности ваших волос, заранее выбрав метод работы и стайлинговые средства, профессионал сможет более точно рассчитать время, которое придется затратить на прическу и макияж в день свадьбы. А значит — это еще пункт, благодаря которому, можно избежать лишних волнений, которых и так достаточно у невесты. Дорогие девушки! Для комфортного нанесения макияжа мы рекомендуем заранее почистить лицо скрабом и намазать увлажняющим кремом. Делать это желательно заблаговременно, кожа лица лучше подготовится к нанесению косметики.", "price": "3 000 ₽"}, {"title": "Репетиция свадебного образа прическа", "desc": "Дорогие клиенты, обратите внимание! Мытье волос перед прической или укладкой: — вечером перед сном вымыть и обязательно высушить (чтобы на волосах не оставалось некрасивых заломов, которые в прическе могут быть видны); — не желательно мыть голову утром перед приходом к стилисту, если визит запланирован на утро (это увеличит время выполнения прически, т.к. совершенно чистые волосы будут «рассыпаться»); — если у Вас совсем нет времени на то, чтобы помыть голову вечером, то выберите один из вариантов: утро, за день до прически или не мыть вообще (если голова «свежая» и волосы скорее сухие, чем жирные).", "price": "3 000 ₽"}, {"title": "Выезд", "desc": "Все свадебные процедуры доступны и на выезде. Итоговая стоимость согласуется заранее. Стоимость формируется из цены такси от нашей студии до Вашего адреса и обратно, но не менее 500 рублей.", "price": "600 ₽"}, {"title": "Ранний выезд до 9:00", "desc": "", "price": "1 200 ₽"}]}];
+    const TG = "https://t.me/mishkabeautylab";
+
+    function detectGrade(title) {
+      const t = title.toLowerCase();
+      if (t.includes("преподавател")) return { code: "teacher", label: "Преподаватель" };
+      if (t.includes("топ-") || t.includes("то-мастер") || t.includes("топ стилист")) return { code: "top", label: "Топ-мастер" };
+      if (t.includes("младший")) return { code: "base", label: "Младший стилист" };
+      return { code: "base", label: "Мастер" };
+    }
+
+    const ALL = [];
+    CATALOG.forEach((c, ci) => c.items.forEach(it => {
+      const g = detectGrade(it.title);
+      ALL.push({
+        ci, cat: c.name, title: it.title, desc: it.desc || "", price: it.price,
+        grade: g.code, gradeLabel: g.label,
+        blob: (it.title + " " + (it.desc || "") + " " + c.name).toLowerCase()
+      });
+    }));
+
+    let activeCi = 2, grade = "all", query = "";
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    function render() {
+      document.getElementById("catNav").innerHTML = CATALOG.map((c, i) => `
+        <button class="ec-btn ${!query && activeCi === i ? "active" : ""}" data-ci="${i}">
+          <span>${esc(c.name)}</span><span class="c">${c.items.length}</span>
+        </button>
+      `).join("");
+
+      let items = query ? ALL.filter(x => x.blob.includes(query.toLowerCase())) : ALL.filter(x => x.ci === activeCi);
+      if (grade !== "all") items = items.filter(x => x.grade === grade);
+
+      document.getElementById("metaTitle").textContent = query ? "Поиск по всем разделам" : CATALOG[activeCi].name;
+      document.getElementById("metaCount").textContent = `Показано ${items.length} из ${ALL.length} услуг`;
+
+      const box = document.getElementById("rows");
+      if (!items.length) {
+        box.innerHTML = `<div style="padding:40px 24px; text-align:center; color:var(--muted);">В этой выборке нет позиций — попробуйте переключить грейд на «Все» или изменить запрос.</div>`;
+        return;
+      }
+      box.innerHTML = items.map((it, idx) => {
+        const long = it.desc && it.desc.length > 140;
+        return `
+          <div class="e-row">
+            <div>
+              <div class="e-badges">
+                ${query ? `<span class="e-tag">${esc(it.cat)}</span>` : ""}
+                ${it.grade !== "base" ? `<span class="e-tag grade">${esc(it.gradeLabel)}</span>` : ""}
+              </div>
+              <h3 class="e-title">${esc(it.title)}</h3>
+              ${it.desc ? `<p class="e-desc ${long ? "cl" : ""}" id="md-${idx}">${esc(it.desc)}</p>${long ? `<button class="e-more" data-t="md-${idx}">Подробнее</button>` : ""}` : ""}
+            </div>
+            <div class="e-right">
+              <span class="e-price">${esc(it.price)}</span>
+              <a href="${TG}" target="_blank" rel="noopener" class="btn btn-out btn-sm">Запись</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("catNav").addEventListener("click", e => {
+      const b = e.target.closest("[data-ci]");
+      if (!b) return;
+      activeCi = Number(b.dataset.ci); query = "";
+      document.getElementById("q").value = ""; document.getElementById("qClr").classList.remove("show");
+      render();
+    });
+
+    document.getElementById("gradeBar").addEventListener("click", e => {
+      const b = e.target.closest("[data-g]");
+      if (!b) return;
+      grade = b.dataset.g;
+      document.querySelectorAll(".g-pill").forEach(x => x.classList.toggle("active", x === b));
+      render();
+    });
+
+    document.getElementById("rows").addEventListener("click", e => {
+      const b = e.target.closest(".e-more");
+      if (!b) return;
+      const p = document.getElementById(b.dataset.t);
+      const cl = p.classList.toggle("cl");
+      b.textContent = cl ? "Подробнее" : "Свернуть";
+    });
+
+    const qIn = document.getElementById("q"), qClr = document.getElementById("qClr");
+    qIn.addEventListener("input", () => { query = qIn.value.trim(); qClr.classList.toggle("show", !!query); render(); });
+    qClr.addEventListener("click", () => { qIn.value = ""; query = ""; qClr.classList.remove("show"); render(); });
+
+    render();
+  </script>
+</body>
+</html>
